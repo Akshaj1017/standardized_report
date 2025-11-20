@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>PDF-Compatible Layout</title>
+  <style>
+    @page { size: A4; margin: 0; }
+
+    @font-face {
+      font-family: 'Bricolage Grotesque';
+      src: url('fonts/BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+    }
+
+    .full-page-container {
+      width: 210mm;
+      height: 297mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 5mm;
+      gap: 5mm;
+      background-color: #FFFFFF;
+    }
+
+    .title-box {
+      width: 100%;
+      height: 40mm;
+      display: flex;
+      align-items: center;
+      border-radius: 3mm;
+    }
+
+    .title-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-left: 10mm;
+      width: 100%;
+    }
+
+    .main-title {
+      font-size: 24pt;
+      font-weight: bold;
+      color: black;
+    }
+
+    .sub-title {
+      font-size: 15pt;
+      margin-top: 1mm;
+      color: black;
+    }
+
+    .underline {
+      width: 10mm;
+      height: 2mm;
+      background-color: #bab6dd;
+      margin-top: 2mm;
+      border-radius: 1mm;
+    }
+
+    .small-container {
+      width: 90%;        /* full width of the page */
+      height: 30;   /* limit the height */
+      padding: 0mm;
+      border-radius: 3mm;
+      display: flex;
+      overflow: hidden;   /* hides anything exceeding max-height */
+    }
+
+        .icon-container {
+      width: 10%;        /* full width of the page */
+      height: 15mm;   /* limit the height */
+      padding: 5mm;
+      margin-right: 3mm;
+      background-color: #bab6dd;
+      border-radius: 3mm;
+      overflow: hidden;   /* hides anything exceeding max-height */
+    }
+
+    .text-container {
+      width: 90%;        /* full width of the page */
+      height: 15;   /* limit the height */
+      padding: 5mm;
+      border-radius: 3mm;
+      overflow: hidden;   /* hides anything exceeding max-height */
+    }
+
+
+    body, .main-title, .sub-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+}
+  </style>
+</head>
+<body>
+  <div class="full-page-container">
+    <div class="title-box">
+      <div class="title-content">
+        <div class="main-title">
+          Company Timeline
+        </div>
+        <div class="sub-title">
+          Company Level Insights
+        </div>
+        <div class="underline"></div>
+      </div>
+    </div>
+
+
+<div class="small-container">
+  <div class="icon-container">
+    <h3 style="margin:0mm; padding:1; font-weight:bold; font-size: 30pt; text-align: center;">
+      21
+    </h3>
+    <h3 style="margin:0mm; padding:1; font-weight:bold; font-size: 8pt; text-align: center;">
+      FEB / 2025
+    </h3>
+  </div>
+
+  <div class="text-container" style="margin:0; padding:0;">
+    <h3 style="margin:1mm; padding:1; font-weight:bold;">Rampage 2025</h3>
+    <p style="margin:1mm; padding:1;">visitors: 137.0</p>
+    <p style="margin:1mm; padding:1;">views: 202348</p>
+    <p style="margin:1mm; padding:1;">rating: 9.2</p>
+  </div>
+</div>
+
+<div class="small-container">
+  <div class="icon-container">
+    <h3 style="margin:0mm; padding:1; font-weight:bold; font-size: 30pt; text-align: center;">
+      04
+    </h3>
+    <h3 style="margin:0mm; padding:1; font-weight:bold; font-size: 8pt; text-align: center;">
+      JUL / 2024
+    </h3>
+  </div>
+
+  <div class="text-container" style="margin:0; padding:0;">
+    <h3 style="margin:1mm; padding:1; font-weight:bold;">Rampage 2024 · Open Air</h3>
+    <p style="margin:1mm; padding:1;">visitors: 283.0</p>
+    <p style="margin:1mm; padding:1;">views: 217092</p>
+    <p style="margin:1mm; padding:1;">rating: 10.0</p>
+  </div>
+</div>
+
+<div class="small-container">
+  <div class="icon-container">
+    <h3 style="margin:0mm; padding:1; font-weight:bold; font-size: 30pt; text-align: center;">
+      23
+    </h3>
+    <h3 style="margin:0mm; padding:1; font-weight:bold; font-size: 8pt; text-align: center;">
+      FEB / 2024
+    </h3>
+  </div>
+
+  <div class="text-container" style="margin:0; padding:0;">
+    <h3 style="margin:1mm; padding:1; font-weight:bold;">Rampage Weekender 2024 · 15 Years Of Rampage</h3>
+    <p style="margin:1mm; padding:1;">visitors: 116.0</p>
+    <p style="margin:1mm; padding:1;">views: 41618</p>
+    <p style="margin:1mm; padding:1;">rating: 9.1</p>
+  </div>
+</div>
+
+<div class="small-container">
+  <div class="icon-container">
+    <h3 style="margin:0mm; padding:1; font-weight:bold; font-size: 30pt; text-align: center;">
+      27
+    </h3>
+    <h3 style="margin:0mm; padding:1; font-weight:bold; font-size: 8pt; text-align: center;">
+      JAN / 2024
+    </h3>
+  </div>
+
+  <div class="text-container" style="margin:0; padding:0;">
+    <h3 style="margin:1mm; padding:1; font-weight:bold;">Murdock · X-RAY Album Launch Party</h3>
+    <p style="margin:1mm; padding:1;">visitors: 2.0</p>
+    <p style="margin:1mm; padding:1;">views: 3094</p>
+    <p style="margin:1mm; padding:1;">rating: 0.0</p>
+  </div>
+</div>
+
+<div class="small-container">
+  <div class="icon-container">
+    <h3 style="margin:0mm; padding:1; font-weight:bold; font-size: 30pt; text-align: center;">
+      20
+    </h3>
+    <h3 style="margin:0mm; padding:1; font-weight:bold; font-size: 8pt; text-align: center;">
+      OCT / 2023
+    </h3>
+  </div>
+
+  <div class="text-container" style="margin:0; padding:0;">
+    <h3 style="margin:1mm; padding:1; font-weight:bold;">Rampage Invites 2023 · Amsterdam · Cyclops</h3>
+    <p style="margin:1mm; padding:1;">visitors: 118.0</p>
+    <p style="margin:1mm; padding:1;">views: 22027</p>
+    <p style="margin:1mm; padding:1;">rating: 0.0</p>
+  </div>
+</div>
+
+<div class="small-container">
+  <div class="icon-container">
+    <h3 style="margin:0mm; padding:1; font-weight:bold; font-size: 30pt; text-align: center;">
+      13
+    </h3>
+    <h3 style="margin:0mm; padding:1; font-weight:bold; font-size: 8pt; text-align: center;">
+      OCT / 2023
+    </h3>
+  </div>
+
+  <div class="text-container" style="margin:0; padding:0;">
+    <h3 style="margin:1mm; padding:1; font-weight:bold;">Rampage Road Show · Bristol</h3>
+    <p style="margin:1mm; padding:1;">visitors: nan</p>
+    <p style="margin:1mm; padding:1;">views: 5751</p>
+    <p style="margin:1mm; padding:1;">rating: 0.0</p>
+  </div>
+</div>
+
+<div class="small-container">
+  <div class="icon-container">
+    <h3 style="margin:0mm; padding:1; font-weight:bold; font-size: 30pt; text-align: center;">
+      02
+    </h3>
+    <h3 style="margin:0mm; padding:1; font-weight:bold; font-size: 8pt; text-align: center;">
+      OCT / 2023
+    </h3>
+  </div>
+
+  <div class="text-container" style="margin:0; padding:0;">
+    <h3 style="margin:1mm; padding:1; font-weight:bold;">Rampage Road Shiw · 25th Anniversary of Royal Rumble & Rampage</h3>
+    <p style="margin:1mm; padding:1;">visitors: 1.0</p>
+    <p style="margin:1mm; padding:1;">views: 5493</p>
+    <p style="margin:1mm; padding:1;">rating: 0.0</p>
+  </div>
+</div>
+
+<div class="small-container">
+  <div class="icon-container">
+    <h3 style="margin:0mm; padding:1; font-weight:bold; font-size: 30pt; text-align: center;">
+      23
+    </h3>
+    <h3 style="margin:0mm; padding:1; font-weight:bold; font-size: 8pt; text-align: center;">
+      SEP / 2023
+    </h3>
+  </div>
+
+  <div class="text-container" style="margin:0; padding:0;">
+    <h3 style="margin:1mm; padding:1; font-weight:bold;">Rampage 2023</h3>
+    <p style="margin:1mm; padding:1;">visitors: 3.0</p>
+    <p style="margin:1mm; padding:1;">views: 6283</p>
+    <p style="margin:1mm; padding:1;">rating: 0.0</p>
+  </div>
+</div>
+
+
+
+
+
+    </div>
+  </div>
+</body>
+</html>

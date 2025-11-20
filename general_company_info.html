@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>PDF-Compatible Layout</title>
+  <style>
+    @page { size: A4; margin: 0; }
+
+    @font-face {
+      font-family: 'Bricolage Grotesque';
+      src: url('fonts/BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+    }
+
+    .full-page-container {
+      width: 210mm;
+      height: 297mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 5mm;
+      gap: 5mm;
+      background-color: #FFFFFF;
+    }
+
+    .title-box {
+      width: 100%;
+      height: 40mm;
+      display: flex;
+      align-items: center;
+      border-radius: 3mm;
+    }
+
+    .title-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-left: 10mm;
+      width: 100%;
+    }
+
+    .main-title {
+      font-size: 24pt;
+      font-weight: bold;
+      color: black;
+    }
+
+    .sub-title {
+      font-size: 15pt;
+      margin-top: 1mm;
+      color: black;
+    }
+
+    .underline {
+      width: 10mm;
+      height: 2mm;
+      background-color: #bab6dd;
+      margin-top: 2mm;
+      border-radius: 1mm;
+    }
+
+    .small-container {
+      width: 90%;        /* full width of the page */
+      height: 20;   /* limit the height */
+      padding: 0mm;
+      border-radius: 3mm;
+      background-color: #bab6dd;
+      display: flex;
+      overflow: hidden;   /* hides anything exceeding max-height */
+    }
+
+        .icon-container {
+      width: 10%;        /* full width of the page */
+      height: 15mm;   /* limit the height */
+      padding: 5mm;
+      border-radius: 3mm;
+      overflow: hidden;   /* hides anything exceeding max-height */
+    }
+
+    .text-container {
+      width: 90%;        /* full width of the page */
+      height: 15;   /* limit the height */
+      padding: 5mm;
+      border-radius: 3mm;
+      overflow: hidden;   /* hides anything exceeding max-height */
+    }
+
+    .icon-container img.icon {
+      width: 100%;        /* scale to container width */
+      height: 100%;       /* scale to container height */
+      object-fit: contain; /* keep aspect ratio, no cropping */
+      display: block;      /* remove extra inline spacing */
+    }
+
+
+    body, .main-title, .sub-title {
+  font-family: 'Bricolage Grotesque', sans-serif;
+}
+
+  </style>
+</head>
+<body>
+  <div class="full-page-container">
+    <div class="title-box">
+      <div class="title-content">
+        <div class="main-title">
+          Introductory Statistics
+        </div>
+        <div class="sub-title">
+          Company Level
+        </div>
+        <div class="underline"></div>
+      </div>
+    </div>
+        <div class="small-container">
+                <div class="text-container" style="margin:0; padding:3; background-color: white; width: 100%;">
+                  <h3 style="margin:1mm; padding:1; font-weight:bold;">8 years Together, Hopefully many more 🚀</h3>
+                    <p style="margin:1mm; padding:1;"> We have had the pleasure of platforming your events on our platform since 18 February 2017 for Rampage 2017 - Sportpaleis. During this time you have achieved some impressive milestones, here are some we would like to share with you: * </p>
+                </div>
+              </div>
+
+           <div class="small-container">
+        <div class="icon-container">
+            <img src="icon/person_icon.png" alt="Person Icon" class="icon" />
+        </div>
+        <div class="text-container" style="margin:0; padding:0;">
+          <h3 style="margin:1mm; padding:1; font-weight:bold;">Visitor figures</h3>
+            <p style="margin:1mm; padding:1;"><strong>2949</strong> visitors engaged with your festivals via Appic. you could fill the Ziggo Dome <strong>0.17 times. </strong> That would be one Appic party 😉</p>
+        </div>
+      </div>
+
+               <div class="small-container">
+        <div class="icon-container">
+          <img src="icon/eye_icon.png" alt="Person Icon" class="icon" />
+        </div>
+        <div class="text-container" style="margin:0; padding:0;">
+          <h3 style="margin:1mm; padding:1; font-weight:bold;">Eyes On Your Events</h3>
+            <p style="margin:1mm; padding:1;">Look at you! You have collected over <strong>7508735 views</strong> on your event pages alone, <strong>10896</strong> were unique views</p>
+        </div>
+      </div>
+
+    <div class="small-container">
+        <div class="icon-container">
+          <img src="icon/globe_icon.png" alt="Person Icon" class="icon" />
+        </div>
+        <div class="text-container" style="margin:0; padding:0;">
+          <h3 style="margin:1mm; padding:1; font-weight:bold;">Total Distance Travelled</h3>
+          <p style="margin:1mm; padding:1;">Your fans are coming from all corners of the globe! Combined, they’ve traveled a total distance that could circle the Earth <strong>10 times </strong> 🌍✈️</p>
+        </div>
+      </div>
+          <div class="small-container">
+        <div class="icon-container">
+            <img src="icon/timetable_icon.png" alt="Person Icon" class="icon" />
+        </div>
+        <div class="text-container" style="margin:0; padding:0;">
+          <h3 style="margin:1mm; padding:1; font-weight:bold;">Time Tables </h3>
+          <p style="margin:1mm; padding:1;"> Your fans love our timetable function. Over <strong>4368 performances</strong> have been added to personal timetables</p>
+        </div>
+      </div>
+          <div class="small-container">
+        <div class="icon-container">
+            <img src="icon/rating_icon.png" alt="Person Icon" class="icon" />
+        </div>
+        <div class="text-container" style="margin:0; padding:0;">
+          <h3 style="margin:1mm; padding:1; font-weight:bold;">Ratings and Reviews</h3>
+          <p style="margin:1mm; padding:1;">
+              <strong>102 reviews</strong>, and a <strong>9.1 rating</strong> on average — the festivals are hitting all the right notes! 🎵
+          </p>
+        </div>
+      </div>
+
+      <div class="small-container"
+     style="position: fixed; bottom: 0; left: 0; width: 100%; background: white;">
+  <div class="text-container" style="margin:3mm; padding:3px;">
+    <p style="margin:1mm; font-size: 8pt;">
+      * To clarify, the following are figures summary from Rampage 2017 - Sportpaleis until Rampage 2025
+    </p>
+  </div>
+</div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html>
+ <head>
+  <meta charset="utf-8"/>
+  <title>
+   PDF-Compatible Layout
+  </title>
+  <style>
+   @page { size: A4; margin: 0; }
+
+    @font-face {
+      font-family: 'Bricolage Grotesque';
+      src: url('fonts/BricolageGrotesque-VariableFont_opsz,wdth,wght.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Bricolage Grotesque', Arial, sans-serif;
+      box-sizing: border-box;
+      background-color: #FFFFFF;
+      color: black;
+    }
+
+    *, *:before, *:after { box-sizing: inherit; }
+
+    .full-page-container {
+      width: 210mm;
+      height: 297mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 5mm;
+      gap: 5mm;
+      background-color: #FFFFFF;
+    }
+
+    .title-box {
+      width: 100%;
+      height: 40mm;
+      display: flex;
+      align-items: center;
+      border-radius: 3mm;
+    }
+
+    .title-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-left: 10mm;
+      width: 100%;
+    }
+
+    .main-title {
+      font-size: 24pt;
+      font-weight: bold;
+      color: black;
+    }
+
+    .sub-title {
+      font-size: 15pt;
+      margin-top: 1mm;
+      color: black;
+    }
+
+    .underline {
+      width: 10mm;
+      height: 2mm;
+      background-color: #bab6dd;
+      margin-top: 2mm;
+      border-radius: 1mm;
+    }
+
+    .underline-2 {
+      width: 10mm;
+      height: 2mm;
+      background-color:#70e2b1;
+      margin-top: 2mm;
+      border-radius: 1mm;
+    }
+
+    .subsection {
+      width: 100%;
+      height: 95mm;
+      background-color: #bab6dd;
+      border-radius: 3mm;
+      display: flex;
+      flex-direction: column;
+      padding: 5mm;
+      gap: 3mm;
+      color: white;
+    }
+
+    .subsection_2 {
+  width: 100%;
+  height: 90mm;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 5mm;
+  padding: 5mm;
+  border-radius: 3mm;
+}
+
+    .graph-title {
+      width: 100%;
+      height: 10mm;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .graph-title-text {
+      font-size: 18pt;
+      font-weight: bold;
+      color: white;
+    }
+
+    .chart-container {
+      width: 100%;
+      height: 105mm;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .chart-container img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .gender-split-section {
+      width: 100%;
+      height: 130mm;
+      display: flex;
+      gap: 5mm;
+    }
+
+    .gender-split-left {
+      width: 65%;
+      background-color: #ffffff;
+      border-radius: 3mm;
+      padding: 5mm;
+      display: flex;
+      flex-direction: column;
+      gap: 3mm;
+    }
+
+    .gender-split-right {
+      width: 35%;
+      background-color: #ffffff;
+      border-radius: 3mm;
+      padding: 5mm;
+    }
+
+    .gender-right-top {
+      height: 50%;
+      background-color: #bab6dd;
+      border-top-left-radius: 3mm;
+      border-top-right-radius: 3mm;
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 3mm;
+    }
+
+    .gender-right-bottom {
+      height: 50%;
+      background-color: #bab6dd;
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+      border-bottom-left-radius: 3mm;
+      border-bottom-right-radius: 3mm;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 3mm;
+    }
+
+    .black-title { color: black !important; }
+
+    .blue-box {
+      background-color: #70e2b1;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      border-radius: 3mm;
+      padding: 5mm;
+    }
+
+    .blue-box-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .blue-label {
+      position: absolute;
+      top: 0mm;
+      left: 0mm;
+      font-size: 12pt;
+      font-weight: normal;
+    }
+
+    .blue-value {
+      font-size: 20pt;
+      font-weight: bold;
+      text-align: center;
+    }
+
+    .green-box {
+      background-color: #FFFFFF;
+      width: 100%;
+      height: 140mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-size: 14pt;
+      border-radius: 3mm;
+    }
+
+    .map-title {
+      width: 100%;
+      height: 20mm;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .map-space {
+      width: 100%;
+      height: 120mm;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .map-title-text {
+      font-size: 20pt;
+      font-weight: bold;
+    }
+
+    .subsection-3 {
+      width: 100%;
+      height: 90mm;
+      display: flex;
+      flex-direction: column;
+      background-color: #bab6dd;
+      padding: 3mm;
+      border-radius: 3mm;
+    }
+
+    .chart-container-geo {
+      background-color: #FFFFFF;
+      width: 100%;
+      height: 75mm;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 0, 0, 3mm, 3mm;
+    }
+
+    .bottom-box-geo {
+      width: 100%;
+      height: 40mm;
+      background-color: #bab6dd;
+      border-radius: 3mm;
+      box-shadow: 0 1mm 2mm rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 14pt;
+    }
+
+
+    .underline-geo {
+      width: 10mm;
+      height: 2mm;
+      background-color: #bab6dd;
+      margin-top: 2mm;
+      border-radius: 1mm;
+    }
+
+    .subsection-geo {
+      width: 100%;
+      height: 90mm;
+      display: flex;
+      flex-direction: column;
+      background-color: #bab6dd;
+      padding: 3mm;
+      border-radius: 3mm;
+    }
+
+    .big-middle-geo {
+      width: 100%;
+      height: 90mm;
+      display: flex;
+      gap: 5mm;
+      padding: 0mm;
+      border-radius: 3mm;
+    }
+
+    .big-middle-left-geo {
+      width: 65%;
+      height: 100%;
+      border-radius: 3mm;
+      padding: 0mm;
+    }
+
+    .big-middle-right-geo {
+      width: 35%;
+      height: 90mm;
+      border-radius: 3mm;
+      padding: 5mm;
+    }
+
+    .graph-title-geo {
+      background-color: #FFFFFF;
+      width: 100%;
+      height: 10mm;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 14pt;
+      border-radius: 3mm 3mm 0 0; /* top-left, top-right, bottom-right, bottom-left */;
+    }
+
+    .graph-title-small-geo {
+      width: 100%;
+      height: 7mm;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 3mm;
+      font-size: 14pt;
+    }
+
+    .graph-title-text-geo {
+      font-size: 20pt;
+      font-weight: bold;
+    }
+
+    .graph-title-colored-geo {
+      background-color: #bab6dd;
+      color: white;
+    }
+
+
+    .map-radius-container-gep {
+      background-color: #bab6dd;
+      width: 100%;
+      height: 70mm;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 3mm;
+    }
+
+    .bottom-box-geo {
+      width: 100%;
+      height: 40mm;
+      background-color: #bab6dd;
+      border-radius: 3mm;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 14pt;
+      gap: 0,
+    }
+
+
+    .underline-artist {
+      width: 10mm;
+      height: 2mm;
+      background-color: #bab6dd;
+      margin-top: 2mm;
+      border-radius: 1mm;
+    }
+
+    .subsection-artist {
+      width: 100%;
+      height: 40%;
+      display: flex;
+      flex-direction: column;
+      background-color: #bab6dd;
+      padding: 3mm;
+      border-radius: 3mm;
+      gap: 3mm;
+    }
+
+    .graph-title-artist {
+      width: 100%;
+      height: 10mm;
+      border-radius: 3mm;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .graph-title-text-artist {
+      font-size: 18pt;
+      font-weight: bold;
+      font-family: 'Bricolage Grotesque';
+      color: white;
+    }
+
+.chart-container-artist {
+  width: 100%;        /* or set a specific width like 600px */
+  height: 350px;      /* adjust height as needed */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.chart-container-artist img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+    .age-group-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0mm;
+  padding: 5mm 0;
+}
+
+.age-plot-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.age-plot-label {
+  font-size: 14pt;
+  font-weight: bold;
+  margin-bottom: 2mm;
+  color: black;
+  font-family: 'Bricolage Grotesque', sans-serif;
+}
+
+
+.age-plot {
+  width: 100%;
+  height: 60mm;
+  background-color: #ffffff;
+  border-radius: 3mm;
+  padding: 3mm;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.age-plot img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.no-image {
+  display: none; /* 👈 Hides by default */
+  width: 100%;
+  height: 100%;
+  color: #999;
+  font-size: 14pt;
+  font-family: 'Bricolage Grotesque', sans-serif;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1px dashed #ccc;
+  border-radius: 3mm;
+  background-color: #f8f8f8;
+  padding: 3mm;
+  box-sizing: border-box;
+}
+
+
+
+            .cover-box {
+            border: 2px solid #ccc;
+            padding: 60px;
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            max-width: 700px;
+            margin: auto;
+
+
+    .title {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+        .subtitle {
+            font-size: 22px;
+            margin-bottom: 10px;
+            colo
+
+
+
+.subsection-artist-country {
+  width: 200mm;
+  height: 250mm;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(3, 1fr); /* 3 rows */
+  gap: 5mm;
+  padding: 5mm;
+  background-color: #bab6dd;
+  border-radius: 3mm;
+  box-sizing: border-box;
+}
+
+
+
+
+.grid-item-artist-grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%; /* ⬅️ Ensure it fills the row */
+  overflow: hidden;
+}
+
+.grid-item-artist-grid img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 2mm;
+  border: 1px solid #ccc;
+}
+
+.subsection-temporal-grid {
+  width: 100%;
+  height: 240mm; /* Make room for full 2x3 grid */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 5mm;
+  padding: 5mm;
+  background-color: #bab6dd;
+  border-radius: 3mm;
+  box-sizing: border-box;
+}
+
+.grid-item-temporal {
+  background-color: #fff0f5; /* light pink for contrast */
+  border: 1px solid #999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 14pt;
+  height: 100%; /* important */
+  width: 100%;
+}
+
+
+.grid-2x3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);  /* 3 columns */
+  grid-template-rows: repeat(2, auto);    /* 2 rows */
+  gap: 5mm;
+  padding: 5mm 0;
+}
+
+.grid-plot-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.grid-plot-label {
+  font-size: 14pt;
+  font-weight: bold;
+  margin-bottom: 2mm;
+  color: black;
+  font-family: 'Bricolage Grotesque', sans-serif;
+}
+
+.grid-plot {
+  width: 100%;
+  height: 70mm;
+  background-color: #ffffff;
+  border-radius: 3mm;
+  padding: 3mm;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.grid-plot img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+ .full-page-container-custom {
+      padding: 40px;
+      box-sizing: border-box;
+      height: 100%;
+    }
+
+    .title-box-custom {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .title-content-custom .main-title-custom {
+      font-size: 32px;
+      font-weight: bold;
+      color: #c71585;
+    }
+
+    .title-content-custom .sub-title-custom {
+      font-size: 18px;
+      color: #cc6699;
+      margin-top: 5px;
+    }
+
+    .underline-custom {
+      width: 60px;
+      height: 4px;
+      background-color: #ff69b4;
+      margin: 15px auto 0;
+      border-radius: 2px;
+    }
+
+    .grid-2x3-custom {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .grid-plot-container-custom {
+      background: #ffe4ec;
+      border: 2px solid #ff69b4;
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 4px 8px rgba(255, 105, 180, 0.2);
+    }
+
+    .grid-plot-label-custom {
+      font-weight: bold;
+      font-size: 16px;
+      color: #c71585;
+      text-align: center;
+    }
+
+    .grid-plot-custom {
+      width: 100%;
+      height: 150px;
+      background-color: #ffc0cb;
+      border-radius: 8px;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .ai-insight {
+      margin-top: 3mm;
+      padding: 3mm;
+      background: #f5f5f5;
+      border-left: 3px solid #bab6dd;
+      font-size: 10pt;
+      font-style: italic;
+      color: #333;
+    }
+
+  </style>
+
+
+
+
+<!-- PAGE 1: DEMOGRAPHICS -->
+<div class="full-page-container">
+ <div class="title-box">
+  <div class="title-content">
+   <div class="main-title">
+    Visitors Demographic Information
+   </div>
+   <div class="sub-title">
+    Attendee level
+   </div>
+   <div class="underline">
+   </div>
+  </div>
+ </div>
+ <div class="subsection">
+  <div class="graph-title">
+   <div class="graph-title-text">
+    Age Distribution of Attendees
+   </div>
+  </div>
+  <div class="chart-container">
+   <img alt="Age Distribution" src="plots/check_in_plots/age_distribution_bar.png"/>
+  </div>
+ </div>
+ <div class="gender-split-section">
+  <div class="gender-split-left">
+   <div class="graph-title">
+    <div class="graph-title-text black-title">
+     Age X Gender Distribution
+    </div>
+   </div>
+   <div class="chart-container">
+    <img src="plots/check_in_plots/age_gender_grouped_bar_horizontal.png"/>
+   </div>
+  </div>
+  <div class="gender-split-right">
+   <div class="gender-right-top">
+    <img alt="Gender Pie Chart" src="plots/check_in_plots/gender_distribution_pie.png" style="max-width: 100%; max-height: 100%; object-fit: contain;"/>
+   </div>
+   <div class="gender-right-bottom">
+    <div class="chart-container" style="justify-content: center; align-items: flex-start; padding-top: 0mm; height: auto;">
+     <p style="font-size: 15pt; margin: 0.1; color: white;">
+      The Dark purple represent woman, the light purple men. The group with the highest female to male ratio is 18–24 and the lowest is >36.
+     </p>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+<div class="full-page-container">
+ <div class="title-box">
+  <div class="title-content">
+   <div class="main-title">
+    Geographic Breakdown
+   </div>
+   <div class="sub-title">
+    Attendee level
+   </div>
+   <div class="underline-geo">
+   </div>
+  </div>
+ </div>
+ <div class="subsection-geo">
+  <div class="graph-title-geo">
+   <div class="graph-title-text-geo">
+    Most Popular City of Origins
+   </div>
+  </div>
+  <div class="chart-container-geo"">
+   <img alt="Top Cities Chart" src="plots/check_in_plots/city_bar_chart.png" style="max-width: 100%; max-height: 100%; object-fit: contain;"/>
+  </div>
+ </div>
+ <div class="big-middle-geo">
+  <div class="big-middle-left-geo">
+   <div class="graph-title-small graph-title-colored-geo">
+    <div class="graph-title-text-geo">
+     Median Travel Radius
+    </div>
+   </div>
+   <div class="map-radius-container-geo">
+    <img alt="Average Distance Radius" src="plots/check_in_plots/avg_distance_map.png" style="max-width: 100%; max-height: 100%; object-fit: cover;"/>
+   </div>
+  </div>
+  <div class="big-middle-right-geo">
+  <div style="font-size:10pt;font-weight:600;letter-spacing:.02em;text-transform:uppercase;margin:0 0 0mm;color:#444;">
+    country distribution (EX nl)
+  </div>
+  <div class="chart-container-geo" style="height: 75mm;">
+    <!-- Adjust height if needed -->
+    <img
+      alt="Country Distribution Bar Chart"
+      src="plots/check_in_plots/country_attendance_bar.png"
+      style="max-height: 100%; max-width: 100%; object-fit: contain;"
+    />
+  </div>
+</div>
+ </div>
+ <div class="bottom-box-geo">
+  <img alt="Distance Boxplot" src="plots/check_in_plots/distance_boxplot.png" style="max-height: 100%; max-width: 100%; object-fit: contain;"/>
+ </div>
+</div>
+<!-- PAGE 2+: REGIONS -->
+
+<div class="full-page-container">
+ <div class="title-box">
+  <div class="title-content">
+   <div class="main-title">
+    Check-In Overview
+   </div>
+   <div class="sub-title">
+    Key Metrics from Belgium Only
+   </div>
+   <div class="underline-2">
+   </div>
+  </div>
+ </div>
+ <div class="subsection_2">
+  <div class="blue-box">
+   <div class="blue-box-content">
+    <div class="blue-label">
+     Attendees
+    </div>
+    <div class="blue-value">
+     30
+    </div>
+   </div>
+  </div>
+  <div class="blue-box">
+   <div class="blue-box-content">
+    <div class="blue-label">
+     Female
+    </div>
+    <div class="blue-value">
+     20%
+    </div>
+   </div>
+  </div>
+  <div class="blue-box">
+   <div class="blue-box-content">
+    <div class="blue-label">
+     Male
+    </div>
+    <div class="blue-value">
+     80%
+    </div>
+   </div>
+  </div>
+  <div class="blue-box">
+   <div class="blue-box-content">
+    <div class="blue-label">
+     Avg Age
+    </div>
+    <div class="blue-value">
+     26.2
+    </div>
+   </div>
+  </div>
+  <div class="blue-box">
+   <div class="blue-box-content">
+    <div class="blue-label">
+     Top City
+    </div>
+    <div class="blue-value">
+     Antwerp
+    </div>
+   </div>
+  </div>
+  <div class="blue-box">
+   <div class="blue-box-content">
+    <div class="blue-label">
+     Avg Distance
+    </div>
+    <div class="blue-value">
+     49.64 km
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="green-box">
+  <div class="map-title">
+   <div class="map-title-text">
+    Map of Attendee Concentration – Belgium
+   </div>
+  </div>
+  <div class="map-space">
+   <img alt="User Map" src="C:\Users\aksha\Downloads\standardized_report\plots\check_in_plots\be_user_density_map_municipal.png" style="max-height: 100%; max-width: 100%; object-fit: contain;"/>
+  </div>
+ </div>
+</div>
+
+<div class="full-page-container">
+ <div class="title-box">
+  <div class="title-content">
+   <div class="main-title">
+    Check-In Overview
+   </div>
+   <div class="sub-title">
+    Key Metrics from Netherlands Only
+   </div>
+   <div class="underline-2">
+   </div>
+  </div>
+ </div>
+ <div class="subsection_2">
+  <div class="blue-box">
+   <div class="blue-box-content">
+    <div class="blue-label">
+     Attendees
+    </div>
+    <div class="blue-value">
+     75
+    </div>
+   </div>
+  </div>
+  <div class="blue-box">
+   <div class="blue-box-content">
+    <div class="blue-label">
+     Female
+    </div>
+    <div class="blue-value">
+     37%
+    </div>
+   </div>
+  </div>
+  <div class="blue-box">
+   <div class="blue-box-content">
+    <div class="blue-label">
+     Male
+    </div>
+    <div class="blue-value">
+     63%
+    </div>
+   </div>
+  </div>
+  <div class="blue-box">
+   <div class="blue-box-content">
+    <div class="blue-label">
+     Avg Age
+    </div>
+    <div class="blue-value">
+     26.8
+    </div>
+   </div>
+  </div>
+  <div class="blue-box">
+   <div class="blue-box-content">
+    <div class="blue-label">
+     Top City
+    </div>
+    <div class="blue-value">
+     Rotterdam
+    </div>
+   </div>
+  </div>
+  <div class="blue-box">
+   <div class="blue-box-content">
+    <div class="blue-label">
+     Avg Distance
+    </div>
+    <div class="blue-value">
+     106.2 km
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="green-box">
+  <div class="map-title">
+   <div class="map-title-text">
+    Map of Attendee Concentration – Netherlands
+   </div>
+  </div>
+  <div class="map-space">
+   <img alt="User Map" src="C:\Users\aksha\Downloads\standardized_report\plots\check_in_plots\nl_user_density_map_gemeente_2.png" style="max-height: 100%; max-width: 100%; object-fit: contain;"/>
+  </div>
+ </div>
+</div>
+
+<div class="full-page-container">
+ <div class="title-box">
+  <div class="title-content">
+   <div class="main-title">
+    Check-In Overview
+   </div>
+   <div class="sub-title">
+    Key Metrics from Germany Only
+   </div>
+   <div class="underline-2">
+   </div>
+  </div>
+ </div>
+ <div class="subsection_2">
+  <div class="blue-box">
+   <div class="blue-box-content">
+    <div class="blue-label">
+     Attendees
+    </div>
+    <div class="blue-value">
+     14
+    </div>
+   </div>
+  </div>
+  <div class="blue-box">
+   <div class="blue-box-content">
+    <div class="blue-label">
+     Female
+    </div>
+    <div class="blue-value">
+     21%
+    </div>
+   </div>
+  </div>
+  <div class="blue-box">
+   <div class="blue-box-content">
+    <div class="blue-label">
+     Male
+    </div>
+    <div class="blue-value">
+     79%
+    </div>
+   </div>
+  </div>
+  <div class="blue-box">
+   <div class="blue-box-content">
+    <div class="blue-label">
+     Avg Age
+    </div>
+    <div class="blue-value">
+     26.4
+    </div>
+   </div>
+  </div>
+  <div class="blue-box">
+   <div class="blue-box-content">
+    <div class="blue-label">
+     Top City
+    </div>
+    <div class="blue-value">
+     Bochum
+    </div>
+   </div>
+  </div>
+  <div class="blue-box">
+   <div class="blue-box-content">
+    <div class="blue-label">
+     Avg Distance
+    </div>
+    <div class="blue-value">
+     285.68 km
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="green-box">
+  <div class="map-title">
+   <div class="map-title-text">
+    Map of Attendee Concentration – Germany
+   </div>
+  </div>
+  <div class="map-space">
+   <img alt="User Map" src="C:\Users\aksha\Downloads\standardized_report\plots\check_in_plots\germany_user_density_map_municipal.png" style="max-height: 100%; max-width: 100%; object-fit: contain;"/>
+  </div>
+ </div>
+</div>
+
+<div class="full-page-container">
+ <div class="title-box">
+  <div class="title-content">
+   <div class="main-title">
+    Visitors Demographic Information
+   </div>
+   <div class="sub-title">
+    Attendee level
+   </div>
+   <div class="underline-artist">
+   </div>
+  </div>
+ </div>
+ <div class="subsection-artist">
+  <div class="graph-title-artist">
+   <div class="graph-title-text-artist">
+    Most Liked Artists
+   </div>
+  </div>
+  <div class="chart-container-artist">
+   <img alt="Top 10 Artist Likes Chart" src="plots/check_in_plots/top_10_artist_likes_bar.png"/>
+  </div>
+ </div>
+ <div class="subsection-artist">
+  <div class="graph-title-artist">
+   <div class="graph-title-text-artist">
+    Least Liked Artists
+   </div>
+  </div>
+  <div class="chart-container-artist">
+   <img alt="Top 10 Artist Likes Chart" src="plots/check_in_plots/bottom_10_artist_likes_bar.png"/>
+  </div>
+ </div>
+</div>
+
+<!-- PAGE: TOP ARTISTS BY COUNTRY -->
+<div class="full-page-container">
+
+  <!-- Title Section -->
+  <div class="title-box">
+    <div class="title-content">
+      <div class="main-title">
+        Top Artists by Age
+      </div>
+      <div class="sub-title">
+        Attendee level
+      </div>
+      <div class="underline-artist"></div>
+    </div>
+  </div>
+
+  <!-- Plot Grid -->
+  <div style="
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5mm;
+    width: 100%;
+    height: auto;
+  ">
+    
+      <div style="
+        background-color: #bab6dd;
+        border-radius: 3mm;
+        display: flex;
+        flex-direction: column;
+        padding: 2mm;
+        height: 50mm;
+        overflow: hidden;
+      ">
+        <div style="
+          font-size: 14pt;
+          font-weight: bold;
+          color: black;
+          text-align: center;
+          height: 10mm;
+          line-height: 10mm;
+        ">
+          18-24
+        </div>
+        <div style="flex: 1; display: flex; justify-content: center; align-items: center; width: 100%;">
+          <img src="plots/artists_liked_by_age/top_artists_age_18_24.png" alt="Top artists for 18-24" style="width: 90%; object-fit: contain; border-radius: 2mm; padding: 1mm" />
+        </div>
+      </div>
+    
+      <div style="
+        background-color: #bab6dd;
+        border-radius: 3mm;
+        display: flex;
+        flex-direction: column;
+        padding: 2mm;
+        height: 50mm;
+        overflow: hidden;
+      ">
+        <div style="
+          font-size: 14pt;
+          font-weight: bold;
+          color: black;
+          text-align: center;
+          height: 10mm;
+          line-height: 10mm;
+        ">
+          25-30
+        </div>
+        <div style="flex: 1; display: flex; justify-content: center; align-items: center; width: 100%;">
+          <img src="plots/artists_liked_by_age/top_artists_age_25_30.png" alt="Top artists for 25-30" style="width: 90%; object-fit: contain; border-radius: 2mm; padding: 1mm" />
+        </div>
+      </div>
+    
+      <div style="
+        background-color: #bab6dd;
+        border-radius: 3mm;
+        display: flex;
+        flex-direction: column;
+        padding: 2mm;
+        height: 50mm;
+        overflow: hidden;
+      ">
+        <div style="
+          font-size: 14pt;
+          font-weight: bold;
+          color: black;
+          text-align: center;
+          height: 10mm;
+          line-height: 10mm;
+        ">
+          31-36
+        </div>
+        <div style="flex: 1; display: flex; justify-content: center; align-items: center; width: 100%;">
+          <img src="plots/artists_liked_by_age/top_artists_age_31_36.png" alt="Top artists for 31-36" style="width: 90%; object-fit: contain; border-radius: 2mm; padding: 1mm" />
+        </div>
+      </div>
+    
+      <div style="
+        background-color: #bab6dd;
+        border-radius: 3mm;
+        display: flex;
+        flex-direction: column;
+        padding: 2mm;
+        height: 50mm;
+        overflow: hidden;
+      ">
+        <div style="
+          font-size: 14pt;
+          font-weight: bold;
+          color: black;
+          text-align: center;
+          height: 10mm;
+          line-height: 10mm;
+        ">
+          36+
+        </div>
+        <div style="flex: 1; display: flex; justify-content: center; align-items: center; width: 100%;">
+          <img src="plots/artists_liked_by_age/top_artists_age_36plus.png" alt="Top artists for 36+" style="width: 90%; object-fit: contain; border-radius: 2mm; padding: 1mm" />
+        </div>
+      </div>
+    
+  </div>
+</div>
+
+
+
+<!-- PAGE: TOP ARTISTS BY COUNTRY -->
+<div class="full-page-container">
+
+  <!-- Title Section -->
+  <div class="title-box">
+    <div class="title-content">
+      <div class="main-title">
+        Top Artists by Country
+      </div>
+      <div class="sub-title">
+        Attendee level
+      </div>
+      <div class="underline-artist"></div>
+    </div>
+  </div>
+
+  <!-- Plot Grid -->
+  <div style="
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5mm;
+    width: 100%;
+    height: auto;
+  ">
+    
+      <div style="
+        background-color: #bab6dd;
+        border-radius: 3mm;
+        display: flex;
+        flex-direction: column;
+        padding: 2mm;
+        height: 80mm;
+        overflow: hidden;
+      ">
+        <div style="
+          font-size: 14pt;
+          font-weight: bold;
+          color: black;
+          text-align: center;
+          height: 10mm;
+          line-height: 10mm;
+        ">
+          at
+        </div>
+        <div style="flex: 1; display: flex; justify-content: center; align-items: center; width: 100%;">
+          <img src="plots/artists_liked_country_level/top_artists_at.png" alt="Top artists for at" style="width: 100%; height: 100%; object-fit: contain; border-radius: 2mm;" />
+        </div>
+      </div>
+    
+      <div style="
+        background-color: #bab6dd;
+        border-radius: 3mm;
+        display: flex;
+        flex-direction: column;
+        padding: 2mm;
+        height: 80mm;
+        overflow: hidden;
+      ">
+        <div style="
+          font-size: 14pt;
+          font-weight: bold;
+          color: black;
+          text-align: center;
+          height: 10mm;
+          line-height: 10mm;
+        ">
+          be
+        </div>
+        <div style="flex: 1; display: flex; justify-content: center; align-items: center; width: 100%;">
+          <img src="plots/artists_liked_country_level/top_artists_be.png" alt="Top artists for be" style="width: 100%; height: 100%; object-fit: contain; border-radius: 2mm;" />
+        </div>
+      </div>
+    
+      <div style="
+        background-color: #bab6dd;
+        border-radius: 3mm;
+        display: flex;
+        flex-direction: column;
+        padding: 2mm;
+        height: 80mm;
+        overflow: hidden;
+      ">
+        <div style="
+          font-size: 14pt;
+          font-weight: bold;
+          color: black;
+          text-align: center;
+          height: 10mm;
+          line-height: 10mm;
+        ">
+          de
+        </div>
+        <div style="flex: 1; display: flex; justify-content: center; align-items: center; width: 100%;">
+          <img src="plots/artists_liked_country_level/top_artists_de.png" alt="Top artists for de" style="width: 100%; height: 100%; object-fit: contain; border-radius: 2mm;" />
+        </div>
+      </div>
+    
+      <div style="
+        background-color: #bab6dd;
+        border-radius: 3mm;
+        display: flex;
+        flex-direction: column;
+        padding: 2mm;
+        height: 80mm;
+        overflow: hidden;
+      ">
+        <div style="
+          font-size: 14pt;
+          font-weight: bold;
+          color: black;
+          text-align: center;
+          height: 10mm;
+          line-height: 10mm;
+        ">
+          fr
+        </div>
+        <div style="flex: 1; display: flex; justify-content: center; align-items: center; width: 100%;">
+          <img src="plots/artists_liked_country_level/top_artists_fr.png" alt="Top artists for fr" style="width: 100%; height: 100%; object-fit: contain; border-radius: 2mm;" />
+        </div>
+      </div>
+    
+      <div style="
+        background-color: #bab6dd;
+        border-radius: 3mm;
+        display: flex;
+        flex-direction: column;
+        padding: 2mm;
+        height: 80mm;
+        overflow: hidden;
+      ">
+        <div style="
+          font-size: 14pt;
+          font-weight: bold;
+          color: black;
+          text-align: center;
+          height: 10mm;
+          line-height: 10mm;
+        ">
+          nl
+        </div>
+        <div style="flex: 1; display: flex; justify-content: center; align-items: center; width: 100%;">
+          <img src="plots/artists_liked_country_level/top_artists_nl.png" alt="Top artists for nl" style="width: 100%; height: 100%; object-fit: contain; border-radius: 2mm;" />
+        </div>
+      </div>
+    
+      <div style="
+        background-color: #bab6dd;
+        border-radius: 3mm;
+        display: flex;
+        flex-direction: column;
+        padding: 2mm;
+        height: 80mm;
+        overflow: hidden;
+      ">
+        <div style="
+          font-size: 14pt;
+          font-weight: bold;
+          color: black;
+          text-align: center;
+          height: 10mm;
+          line-height: 10mm;
+        ">
+          ua
+        </div>
+        <div style="flex: 1; display: flex; justify-content: center; align-items: center; width: 100%;">
+          <img src="plots/artists_liked_country_level/top_artists_ua.png" alt="Top artists for ua" style="width: 100%; height: 100%; object-fit: contain; border-radius: 2mm;" />
+        </div>
+      </div>
+    
+  </div>
+</div>
+
+
+
+<!-- Top 10 Most Added Performances -->
+<!-- Top 10 Most Added Performances -->
+<div class="full-page-container">
+  <div class="title-box">
+    <div class="title-content">
+      <div class="main-title">Most Added Performances</div>
+      <div class="sub-title">User favorites by calendar adds</div>
+      <div class="underline-artist"></div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 5mm; width: 100%;">
+    
+      <div style="background-color: #bab6dd; border-radius: 3mm; padding: 5mm;">
+        <strong>Mellodeath</strong> — Mainstage<br>
+        <em>starts: 2025-02-23T01:40:00</em><br>
+        <div style="display: flex; justify-content: space-between; font-size: 12pt;">
+          <span>Ends: 2025-02-23T02:40:00</span>
+          <span>Added by 35 users</span>
+        </div>
+      </div>
+    
+      <div style="background-color: #bab6dd; border-radius: 3mm; padding: 5mm;">
+        <strong>Hedex</strong> — Mainstage<br>
+        <em>starts: 2025-02-23T00:40:00</em><br>
+        <div style="display: flex; justify-content: space-between; font-size: 12pt;">
+          <span>Ends: 2025-02-23T01:40:00</span>
+          <span>Added by 29 users</span>
+        </div>
+      </div>
+    
+      <div style="background-color: #bab6dd; border-radius: 3mm; padding: 5mm;">
+        <strong>REAPER & AC13</strong> — Mainstage<br>
+        <em>starts: 2025-02-23T04:20:00</em><br>
+        <div style="display: flex; justify-content: space-between; font-size: 12pt;">
+          <span>Ends: 2025-02-23T05:10:00</span>
+          <span>Added by 28 users</span>
+        </div>
+      </div>
+    
+      <div style="background-color: #bab6dd; border-radius: 3mm; padding: 5mm;">
+        <strong>Andromedik</strong> — Mainstage<br>
+        <em>starts: 2025-02-23T02:40:00</em><br>
+        <div style="display: flex; justify-content: space-between; font-size: 12pt;">
+          <span>Ends: 2025-02-23T03:30:00</span>
+          <span>Added by 27 users</span>
+        </div>
+      </div>
+    
+      <div style="background-color: #bab6dd; border-radius: 3mm; padding: 5mm;">
+        <strong>Camo & Krooked & Luude</strong> — Mainstage<br>
+        <em>starts: 2025-02-22T23:40:00</em><br>
+        <div style="display: flex; justify-content: space-between; font-size: 12pt;">
+          <span>Ends: 2025-02-23T00:40:00</span>
+          <span>Added by 25 users</span>
+        </div>
+      </div>
+    
+      <div style="background-color: #bab6dd; border-radius: 3mm; padding: 5mm;">
+        <strong>Virtual Riot</strong> — Mainstage<br>
+        <em>starts: 2025-02-22T01:30:00</em><br>
+        <div style="display: flex; justify-content: space-between; font-size: 12pt;">
+          <span>Ends: 2025-02-22T02:30:00</span>
+          <span>Added by 21 users</span>
+        </div>
+      </div>
+    
+      <div style="background-color: #bab6dd; border-radius: 3mm; padding: 5mm;">
+        <strong>Murdock</strong> — Mainstage<br>
+        <em>starts: 2025-02-22T22:00:00</em><br>
+        <div style="display: flex; justify-content: space-between; font-size: 12pt;">
+          <span>Ends: 2025-02-22T22:50:00</span>
+          <span>Added by 18 users</span>
+        </div>
+      </div>
+    
+      <div style="background-color: #bab6dd; border-radius: 3mm; padding: 5mm;">
+        <strong>Andy C</strong> — Mainstage<br>
+        <em>starts: 2025-02-22T02:30:00</em><br>
+        <div style="display: flex; justify-content: space-between; font-size: 12pt;">
+          <span>Ends: 2025-02-22T03:30:00</span>
+          <span>Added by 16 users</span>
+        </div>
+      </div>
+    
+  </div>
+</div>
+<!-- LEAST ADDED PERFORMANCES -->
+<div class="full-page-container">
+  <div class="title-box">
+    <div class="title-content">
+      <div class="main-title">Least Added Performances</div>
+      <div class="sub-title">Performances with lowest user interest</div>
+      <div class="underline-artist"></div>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 5mm; width: 100%;">
+    
+      <div style="background-color: #bab6dd; border-radius: 3mm; padding: 5mm;">
+        <strong>SKAMM</strong> — Mainstage<br>
+        <em>starts: 2025-02-22T21:00:00</em><br>
+        <div style="display: flex; justify-content: space-between; font-size: 12pt;">
+          <span>Ends: 2025-02-22T22:00:00</span>
+          <span>Added by 1 users</span>
+        </div>
+      </div>
+    
+      <div style="background-color: #bab6dd; border-radius: 3mm; padding: 5mm;">
+        <strong>Cuvurs</strong> — Mainstage<br>
+        <em>starts: 2025-02-22T21:00:00</em><br>
+        <div style="display: flex; justify-content: space-between; font-size: 12pt;">
+          <span>Ends: 2025-02-22T22:00:00</span>
+          <span>Added by 1 users</span>
+        </div>
+      </div>
+    
+      <div style="background-color: #bab6dd; border-radius: 3mm; padding: 5mm;">
+        <strong>Camo & Krooked</strong> — Mainstage<br>
+        <em>starts: 2025-02-22T23:40:00</em><br>
+        <div style="display: flex; justify-content: space-between; font-size: 12pt;">
+          <span>Ends: 2025-02-23T00:40:00</span>
+          <span>Added by 1 users</span>
+        </div>
+      </div>
+    
+      <div style="background-color: #bab6dd; border-radius: 3mm; padding: 5mm;">
+        <strong>Luude</strong> — Mainstage<br>
+        <em>starts: 2025-02-22T23:40:00</em><br>
+        <div style="display: flex; justify-content: space-between; font-size: 12pt;">
+          <span>Ends: 2025-02-23T00:40:00</span>
+          <span>Added by 1 users</span>
+        </div>
+      </div>
+    
+      <div style="background-color: #bab6dd; border-radius: 3mm; padding: 5mm;">
+        <strong>Idle Days</strong> — Mainstage<br>
+        <em>starts: 2025-02-22T20:00:00</em><br>
+        <div style="display: flex; justify-content: space-between; font-size: 12pt;">
+          <span>Ends: 2025-02-22T21:00:00</span>
+          <span>Added by 1 users</span>
+        </div>
+      </div>
+    
+      <div style="background-color: #bab6dd; border-radius: 3mm; padding: 5mm;">
+        <strong>Parra Mier</strong> — Mainstage<br>
+        <em>starts: 2025-02-22T21:00:00</em><br>
+        <div style="display: flex; justify-content: space-between; font-size: 12pt;">
+          <span>Ends: 2025-02-22T22:00:00</span>
+          <span>Added by 1 users</span>
+        </div>
+      </div>
+    
+      <div style="background-color: #bab6dd; border-radius: 3mm; padding: 5mm;">
+        <strong>SHRQ</strong> — Rave Cave<br>
+        <em>starts: 2025-02-22T04:20:00</em><br>
+        <div style="display: flex; justify-content: space-between; font-size: 12pt;">
+          <span>Ends: 2025-02-22T05:10:00</span>
+          <span>Added by 1 users</span>
+        </div>
+      </div>
+    
+      <div style="background-color: #bab6dd; border-radius: 3mm; padding: 5mm;">
+        <strong>Glockz</strong> — Rave Cave<br>
+        <em>starts: 2025-02-22T04:20:00</em><br>
+        <div style="display: flex; justify-content: space-between; font-size: 12pt;">
+          <span>Ends: 2025-02-22T05:10:00</span>
+          <span>Added by 1 users</span>
+        </div>
+      </div>
+    
+  </div>
+</div>
+
+<div class="full-page-container">
+   <div class="title-box">
+    <div class="title-content">
+      <div class="main-title">
+        Customer Reviews
+      </div>
+      <div class="sub-title">
+        general overview
+      </div>
+      <div class="underline-artist"></div>
+    </div>
+  </div>
+
+ <!-- Main review chart -->
+ <div class="subsection-artist">
+  <div class="graph-title-artist">
+   <div class="graph-title-text-artist">
+    Customer Reviews
+   </div>
+  </div>
+  <div class="chart-container-artist">
+   <img src="plots/check_in_plots/review_ratings_bar.png"/>
+  </div>
+ </div>
+ <!-- Age group review charts (two rows of three charts) -->
+ <div class="age-group-grid">
+  <!-- Row 1 -->
+  <div class="age-plot-container">
+   <div class="age-plot-label">
+    18-24
+   </div>
+   <div class="age-plot">
+  <img src="plots/check_in_plots/review_by_age/review_age_18_24.png"
+       onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" >
+  <div class="no-image">No Data available</div>
+</div>
+  </div>
+  <div class="age-plot-container">
+   <div class="age-plot-label">
+    25-30
+   </div>
+   <div class="age-plot">
+  <img src="plots/check_in_plots/review_by_age/review_age_25_30.png"
+       onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+  <div class="no-image">No Data available</div>
+</div>
+  </div>
+  <div class="age-plot-container">
+   <div class="age-plot-label">
+    31-36
+   </div>
+   <div class="age-plot">
+    <img src="plots/check_in_plots/review_by_age/review_age_31_36.png"
+    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" >
+         <div class="no-image">No Data available</div>
+
+   </div>
+  </div>
+  <div class="age-plot-container">
+   <div class="age-plot-label">
+    36+
+   </div>
+   <div class="age-plot">
+    <img src="plots/check_in_plots/review_by_age/review_age_36plus.png"
+    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" >
+         <div class="no-image">No Data available</div>
+
+   </div>
+  </div>
+
+ </div>
+</div>
+</div>
